@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>SECRET GIFT — Тамиру</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,#172d59,#080d20 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+#snow{position:fixed;inset:0;pointer-events:none}
+main{position:relative;z-index:2;padding:25px;max-width:600px;width:100%}
+.tag{color:#91b7ff;letter-spacing:5px;font-size:11px}
+h1{font-size:clamp(35px,8vw,60px);margin:22px 0}
+p{color:#c3d2ee;line-height:1.8;font-size:16px}
+.gift{
+ font-size:115px;
+ margin:35px 0;
+ filter:drop-shadow(0 0 25px #579aff);
+ animation:float 3s ease-in-out infinite;
+}
+button{
+ background:linear-gradient(120deg,#3979d9,#7959c9);
+ border:1px solid #9dbaff;
+ color:white;padding:16px 32px;
+ border-radius:30px;font-size:16px;
+ cursor:pointer;
+ box-shadow:0 0 30px #3979d955;
+ transition:.3s;
+}
+button:hover{transform:scale(1.06);box-shadow:0 0 40px #579aff}
+.hidden{display:none!important}
+#message{animation:appear 1.5s ease}
+.signature{margin-top:30px;font-size:23px;color:#a8c7ff}
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+<canvas id="snow"></canvas>
+
+<main>
+<section id="intro">
+ <div class="tag">A SECRET CHRISTMAS MESSAGE</div>
+ <h1>Тамир, привет!</h1>
+ <p>В эту новогоднюю ночь для тебя приготовлено кое-что особенное...</p>
+ <div class="gift">🎁</div>
+ <button onclick="openGift()">Открыть подарок</button>
+</section>
+
+<section id="message" class="hidden">
+ <div class="tag">MERRY CHRISTMAS</div>
+ <div class="gift">✨🎄✨</div>
+ <h1>С Новым годом!</h1>
+ <p>
+ Тамир, желаю тебе невероятного года!
+ Пусть сбываются мечты, каждый день приносит
+ радость, а рядом будут настоящие друзья.
+ Побольше ярких моментов, удачи и крутых впечатлений!
+ </p>
+ <div class="signature">С теплом, Рома</div>
+ <div class="tag" style="margin-top:25px">YOUR SECRET SANTA</div>
+</section>
+</main>
+
+<script>
+function openGift(){
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('message').classList.remove('hidden');
+}
+
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+let flakes=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+for(let i=0;i<100;i++){
+ flakes.push({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*2+1,
+  s:Math.random()*1.2+.4
+ });
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='rgba(220,235,255,.8)';
+
+ flakes.forEach(f=>{
+  ctx.beginPath();
+  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fill();
+  f.y+=f.s;
+  f.x+=Math.sin(f.y/30)*.3;
+  if(f.y>canvas.height){
+   f.y=-5;
+   f.x=Math.random()*canvas.width;
+  }
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
