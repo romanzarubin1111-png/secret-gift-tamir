@@ -3,288 +3,517 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#080b20">
-<title>SECRET GIFT 4.2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>SECRET GIFT — Tamir</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:white;
- font-family:Arial,sans-serif;text-align:center;
- background:radial-gradient(circle at top,#20265c,#080b20 65%,#03040d);
- overflow-x:hidden
-}
-.screen{
- display:none;min-height:100vh;padding:65px 20px 45px;
- position:relative;z-index:2;align-items:center;
- justify-content:center;flex-direction:column
-}
-.screen.active{display:flex;animation:appear .65s ease}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:clamp(30px,8vw,48px);margin:12px 0}
-h2{font-size:27px}
-p{color:#d5d9f5;line-height:1.7;max-width:440px}
-button{
- border:0;border-radius:15px;padding:15px 24px;margin:9px;
- color:white;font-size:16px;font-weight:bold;
- background:linear-gradient(110deg,#5966ed,#9b55e8);
- box-shadow:0 6px 25px #6457d955;cursor:pointer;
- position:relative;z-index:5;touch-action:manipulation
-}
-button:active{transform:scale(.96)}
-.glow{font-size:90px;filter:drop-shadow(0 0 25px #9a8cff);animation:float 2s infinite ease-in-out}
-@keyframes float{50%{transform:translateY(-13px)}}
-.timer{font-size:22px;font-weight:bold;color:#d9c7ff;margin:20px}
-.card{
- width:min(440px,100%);padding:25px 20px;margin:15px 0;
- background:#ffffff0c;border:1px solid #ffffff25;
- border-radius:22px;box-shadow:0 10px 40px #0005;
- position:relative;z-index:4
-}
-.small{font-size:13px;color:#aab1d9}
-#answer{
- display:block;
- position:relative;
- z-index:9999;
- pointer-events:auto;
- touch-action:manipulation;
- -webkit-user-select:text;
- user-select:text;
- width:100%;
- padding:18px;
- margin:15px auto;
- border:2px solid #8b83ff;
- border-radius:14px;
- background:#171b3d;
- color:#ffffff;
- font-size:18px;
- text-align:center;
- outline:none;
- -webkit-appearance:none;
- appearance:none;
- opacity:1;
-}
-#answer:focus{border-color:#d6c4ff;box-shadow:0 0 18px #8274ff66}
-#answer::placeholder{color:#aab1d9}
-#effects{position:fixed;inset:0;pointer-events:none;z-index:8}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
-.star{position:fixed;right:18px;bottom:18px;z-index:10;font-size:27px;cursor:pointer;color:#ffe9a3;filter:drop-shadow(0 0 12px gold)}
-.envelope{font-size:100px;cursor:pointer;transition:.5s}
-.envelope.open{transform:rotate(-12deg) scale(1.2)}
-.letter{display:none;background:#fff2d7;color:#29213b;padding:25px;border-radius:12px;max-width:350px;line-height:1.8}
-.letter.show{display:block;animation:appear .7s}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(440px,100%)}
-.photo{background:#ffffff12;border:1px solid #ffffff25;border-radius:17px;padding:22px 10px}
-.photo b{display:block;font-size:35px;margin-bottom:10px}
-.chest{font-size:105px;cursor:pointer;filter:drop-shadow(0 0 20px #ffc75b)}
+body{margin:0;background:#090817;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+button{position:relative;z-index:2;border:1px solid #6555a8;background:#211b3c;color:white;padding:14px 18px;border-radius:14px;font-size:16px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:hover:not(:disabled){background:#382b60}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:680px;margin:auto;padding:22px 16px 60px;min-height:100vh}
+.screen{display:none;animation:appear .4s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.logo{text-align:center;color:#bbaaff;letter-spacing:5px;font-size:12px;margin:12px 0 35px}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.05;text-align:center;margin:15px 0}
+h2{text-align:center;font-size:27px}
+p{color:#c9c4dc;line-height:1.6;text-align:center}
+.card{background:linear-gradient(145deg,#17132b,#100e20);border:1px solid #383052;border-radius:22px;padding:24px;margin:18px 0;box-shadow:0 12px 45px #0005}
+.center{text-align:center}
+.big{font-size:58px;margin:18px 0}
+.muted{color:#9891b2;font-size:13px}
+.primary{background:linear-gradient(110deg,#7257d9,#a05be0);border:0;font-weight:bold}
+.primary:hover{background:linear-gradient(110deg,#8065e9,#b06aee)}
+.buttons{display:grid;gap:10px;margin-top:20px}
+.buttons button{width:100%;text-align:left}
+.feedback{min-height:25px;text-align:center;color:#d9caff;margin-top:12px}
+.symbols{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.symbols button{font-size:25px;min-width:58px;text-align:center}
+.progress{height:8px;background:#28223e;border-radius:20px;overflow:hidden;margin:16px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#8066e9,#c18aff);transition:.4s}
+.stats{display:flex;justify-content:space-between;color:#aaa2c5;font-size:13px;gap:10px}
+.pill{display:inline-block;padding:7px 12px;background:#292143;border-radius:20px;color:#c9b9ff;font-size:12px}
+.result-number{font-size:42px;font-weight:bold;color:#d2b7ff;text-align:center;margin:10px}
+hr{border:0;border-top:1px solid #39314e;margin:20px 0}
+.gallery-item{padding:16px;background:#211a38;border-radius:14px;margin:10px 0;text-align:center;color:#e3d9ff}
+@media(max-width:420px){main{padding:16px 13px 45px}.card{padding:19px}.buttons button{font-size:15px}}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
-<canvas id="effects"></canvas>
-<div class="star" onclick="secret()">✦</div>
+<main>
+<div class="logo">S E C R E T&nbsp; G I F T</div>
 
-<section class="screen active" id="s1">
- <div class="small">SECRET GIFT PRESENTS</div>
- <div class="glow">🎄</div>
- <h1>Тамир, привет!</h1>
- <p>Для тебя приготовлено кое-что особенное.<br>Готов отправиться в новогоднее приключение?</p>
- <div class="timer" id="timer">Загрузка таймера...</div>
- <button onclick="go('s2')">Начать приключение →</button>
- <div class="small">SECRET GIFT 4.2</div>
+<section id="home" class="screen active">
+  <div class="center big">❄️</div>
+  <h1>Секретный<br>подарок</h1>
+  <p>Для Тамира. Один маленький новогодний квест приготовлен специально для тебя.</p>
+  <div class="card center">
+    <div class="pill">НОВОГОДНЯЯ МИССИЯ</div>
+    <h2>Готов принять вызов?</h2>
+    <p>Пройди испытания, проверь свою смекалку и узнай, что скрывается в конце.</p>
+    <button class="primary" onclick="show('warmup')">Начать приключение →</button>
+  </div>
+  <p class="muted">Твой Тайный Санта 🎅</p>
 </section>
 
-<section class="screen" id="s2">
- <div class="glow">🎁</div>
- <h1>С Новым годом!</h1>
- <div class="card">
-  <p>Пусть впереди будет много радости, удачи, ярких событий и исполнения желаний!</p>
-  <p>Но это ещё не всё...</p>
-  <b>Тебя ждёт секретное письмо.</b>
- </div>
- <button onclick="go('letter')">Открыть письмо 💌</button>
+<section id="warmup" class="screen">
+  <h2>Разминка</h2>
+  <div class="card">
+    <div class="center big">🧩</div>
+    <p>Я появляюсь зимой, украшаю окна и таю от тепла. Что я?</p>
+    <div class="buttons">
+      <button onclick="warmAnswer(false)">🍂 Осенний лист</button>
+      <button onclick="warmAnswer(true)">❄️ Снежинка</button>
+      <button onclick="warmAnswer(false)">🌻 Подсолнух</button>
+    </div>
+    <div id="warmFeedback" class="feedback"></div>
+  </div>
 </section>
 
-<section class="screen" id="letter">
- <h1>Секретное письмо</h1>
- <p>Нажми на конверт, чтобы прочитать послание.</p>
- <div class="envelope" onclick="openLetter()">💌</div>
- <div class="letter" id="letterText">
-  Тамир!<br><br>
-  Пусть этот год принесёт тебе новые возможности,
-  крутые впечатления и побольше счастливых моментов!
-  Никогда не переставай мечтать!<br><br>
-  С праздником!<br>
-  <b>Твой Тайный Санта 🎅</b>
- </div>
- <button onclick="go('riddle')">Дальше →</button>
+<section id="quest" class="screen">
+  <h2>Шесть испытаний</h2>
+  <p>Каждое испытание приближает тебя к финалу.</p>
+  <div class="card">
+    <div class="stats"><span id="taskLabel">Задание 1 из 6</span><span id="taskPercent">0%</span></div>
+    <div class="progress"><div id="taskProgress"></div></div>
+    <div id="taskContent"></div>
+  </div>
 </section>
 
-<section class="screen" id="riddle">
- <div class="glow">🧩</div>
- <h1>Новогодняя загадка</h1>
- <div class="card">
-  <p>Зимой и летом одним цветом.<br>Что это?</p>
-
-  <input
-   id="answer"
-   type="text"
-   placeholder="Напиши ответ здесь"
-   autocomplete="off"
-   autocapitalize="none"
-   enterkeyhint="done"
-   spellcheck="false"
-  >
-
-  <button type="button" id="checkButton">Проверить ответ</button>
-  <div id="result" class="small" aria-live="polite"></div>
- </div>
+<section id="quiz" class="screen">
+  <h2>Финальная викторина</h2>
+  <p>10 непростых вопросов. Выбирай внимательно: изменить ответ после выбора нельзя.</p>
+  <div class="card">
+    <div class="stats">
+      <span id="quizCount">Вопрос 1 из 10</span>
+      <span id="quizErrors">Ошибок: 0</span>
+    </div>
+    <div class="progress"><div id="quizProgress"></div></div>
+    <h2 id="questionText" style="font-size:21px;text-align:left"></h2>
+    <div id="quizOptions" class="buttons"></div>
+    <div id="quizFeedback" class="feedback"></div>
+    <button id="nextQuestion" class="primary" style="display:none;width:100%;margin-top:16px" onclick="nextQuiz()">Следующий вопрос →</button>
+  </div>
+  <p class="muted center">За каждый неправильный ответ вычитается 15 ₽ из подарка.</p>
 </section>
 
-<section class="screen" id="chest">
- <div class="small">УРОВЕНЬ ПРОЙДЕН</div>
- <h1>Сундук с наградой</h1>
- <p>Ты разгадал загадку! Теперь открой свой сундук.</p>
- <div class="chest" onclick="openChest()">🎁</div>
- <div id="chestText" class="card" style="display:none">
-  <h2>Твоя награда!</h2>
-  <div class="glow">💰</div>
-  <h1>300 ₽</h1>
-  <p>Это твой новогодний бонус!</p>
- </div>
- <button id="chestNext" style="display:none" onclick="go('wish')">Загадать желание →</button>
+<section id="win" class="screen">
+  <div class="center big">🏆</div>
+  <h1>Мастер<br>Нового года!</h1>
+  <div class="card center">
+    <p>Ты прошёл все испытания и добрался до финала!</p>
+    <p>Теперь осталось открыть свой подарок.</p>
+    <button class="primary" onclick="showReward()">Открыть финальный подарок 🎁</button>
+  </div>
 </section>
 
-<section class="screen" id="wish">
- <div class="glow">🌠</div>
- <h1>Волшебное желание</h1>
- <p>Подумай о самом заветном желании и нажми кнопку.</p>
- <button onclick="makeWish()">✨ Загадываю желание</button>
- <div id="wishResult" class="card" style="display:none">
-  <h2>Желание отправлено во Вселенную!</h2>
-  <p>Пусть в новом году случится что-то по-настоящему волшебное.</p>
- </div>
- <button onclick="go('gallery')">Открыть галерею →</button>
+<section id="reward" class="screen">
+  <div class="center big">🎁</div>
+  <h1>Твой подарок</h1>
+  <div class="card">
+    <p>Твоя награда после всех испытаний:</p>
+    <div class="result-number" id="finalMoney">300 ₽</div>
+    <hr>
+    <p>Правильных ответов: <b id="finalCorrect">10</b></p>
+    <p>Неправильных ответов: <b id="finalErrors">0</b></p>
+    <p>Снято за ошибки: <b id="finalDeduction">0 ₽</b></p>
+    <p>Начальная сумма: 300 ₽</p>
+    <hr>
+    <p>Чтобы получить подарок, оставь записку на бумажке в столе учителя. Напиши, что это ты прошёл квест и хочешь забрать подарок.</p>
+    <p class="muted">Твой Тайный Санта 🎅</p>
+    <button class="primary" style="width:100%" onclick="show('gallery')">Открыть секретную галерею ✨</button>
+  </div>
 </section>
 
-<section class="screen" id="gallery">
- <h1>Секретная галерея</h1>
- <p>Четыре маленьких пожелания для тебя.</p>
- <div class="gallery">
-  <div class="photo"><b>⭐</b>Побольше удачи!</div>
-  <div class="photo"><b>🚀</b>Больших побед!</div>
-  <div class="photo"><b>🎮</b>Крутых впечатлений!</div>
-  <div class="photo"><b>🎄</b>Счастливого года!</div>
- </div>
- <div class="card">
-  <h2>Ты прошёл весь квест!</h2>
-  <p>Спасибо, что открыл этот подарок. С Новым годом, Тамир!</p>
-  <b>Твой Тайный Санта 🎅</b>
- </div>
- <button onclick="fireworks();go('s1')">Пройти ещё раз</button>
+<section id="gallery" class="screen">
+  <h1>Секретная галерея</h1>
+  <p>Несколько пожеланий от Тайного Санты.</p>
+  <div class="gallery-item">❄️ Пусть новый год принесёт много радостных моментов.</div>
+  <div class="gallery-item">⭐ Желаю удачи во всех начинаниях!</div>
+  <div class="gallery-item">🎮 Побольше побед, крутых событий и хорошего настроения.</div>
+  <div class="gallery-item">🎁 И пусть мечты постепенно становятся реальностью.</div>
+  <div class="card center">
+    <div class="big">🌟</div>
+    <h2>С Новым годом, Тамир!</h2>
+    <p>От твоего Тайного Санты.</p>
+  </div>
 </section>
+</main>
 
 <script>
-function go(id){
- document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
+const $=id=>document.getElementById(id);
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function openLetter(){
- document.querySelector('.envelope').classList.add('open');
- document.getElementById('letterText').classList.add('show');
- fireworks();
+function warmAnswer(ok){
+  if(ok){
+    $('warmFeedback').textContent='Верно! Начинаем настоящее приключение.';
+    setTimeout(()=>{show('quest');renderTask()},600);
+  }else{
+    $('warmFeedback').textContent='Не совсем. Попробуй ещё раз.';
+  }
 }
 
-const answerInput=document.getElementById('answer');
-const checkButton=document.getElementById('checkButton');
-const result=document.getElementById('result');
+/* ИСПЫТАНИЯ */
 
-function checkAnswer(){
- const answer=answerInput.value.trim().toLowerCase().replace(/ё/g,'е');
+let task=0;
+const tasks=[
+ {title:'Найди снежинку',desc:'Среди этих символов спряталась одна снежинка. Найди её!',type:'snow'},
+ {title:'Проверь память',desc:'Запомни последовательность символов, а затем повтори её.',type:'memory'},
+ {title:'Новогодний шифр',desc:'Каждая буква заменена следующей буквой русского алфавита. Расшифруй слово: МПЗ.',type:'cipher'},
+ {title:'Испытание реакции',desc:'Нажми кнопку только тогда, когда она станет зелёной. Не торопись!',type:'reaction'},
+ {title:'Ледяной лабиринт',desc:'Выбери правильный путь к выходу. У тебя три развилки.',type:'maze'}
+];
 
- if(answer==='елка'||answer==='ель'){
-  result.textContent='Правильно! Отличная работа!';
-  answerInput.blur();
-  setTimeout(()=>go('chest'),900);
- }else{
-  result.textContent='Не совсем! Подсказка: её украшают на Новый год.';
-  answerInput.focus();
- }
+function updateTaskProgress(){
+  $('taskLabel').textContent=`Задание ${task+1} из 6`;
+  $('taskPercent').textContent=`${Math.round(task/6*100)}%`;
+  $('taskProgress').style.width=`${task/6*100}%`;
 }
-checkButton.addEventListener('click',checkAnswer);
-answerInput.addEventListener('keydown',function(e){
- if(e.key==='Enter'){
-  e.preventDefault();
-  checkAnswer();
- }
-});
 
-function openChest(){
- document.querySelector('.chest').textContent='✨';
- document.getElementById('chestText').style.display='block';
- document.getElementById('chestNext').style.display='inline-block';
- fireworks();
-}
-function makeWish(){
- document.getElementById('wishResult').style.display='block';
- fireworks();
-}
-function secret(){
- alert('✨ Секрет найден! Пусть твой Новый год будет волшебным!');
- fireworks();
-}
-function fireworks(){
- const c=document.getElementById('effects'),ctx=c.getContext('2d');
- c.width=innerWidth;c.height=innerHeight;
- let particles=[];
- for(let i=0;i<100;i++){
-  let a=Math.random()*Math.PI*2,s=Math.random()*6+2;
-  particles.push({x:c.width/2,y:c.height/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:80});
- }
- function draw(){
-  ctx.clearRect(0,0,c.width,c.height);
-  particles.forEach(p=>{
-   p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
-   ctx.fillStyle=`rgba(255,${180+Math.random()*75},100,${p.life/80})`;
-   ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
-  });
-  particles=particles.filter(p=>p.life>0);
-  if(particles.length)requestAnimationFrame(draw);
-  else ctx.clearRect(0,0,c.width,c.height);
- }
- draw();
-}
-function updateTimer(){
- const target=new Date('2027-01-01T00:00:00+08:00');
- let diff=target-new Date();
- if(diff<=0){document.getElementById('timer').textContent='С Новым 2027 годом!';return}
- let d=Math.floor(diff/86400000);
- let h=Math.floor(diff/3600000)%24;
- let m=Math.floor(diff/60000)%60;
- let s=Math.floor(diff/1000)%60;
- document.getElementById('timer').textContent=`До 2027 года: ${d}д ${h}ч ${m}м ${s}с`;
-}
-setInterval(updateTimer,1000);
-updateTimer();
+function renderTask(){
+  updateTaskProgress();
+  const t=tasks[task];
 
-const snow=document.getElementById('snow'),sc=snow.getContext('2d');
+  if(!t){
+    show('quiz');
+    startQuiz();
+    return;
+  }
+
+  let html=`<div class="center big">${['❄️','🧠','🔐','⚡','🧊'][task]}</div><h2>${t.title}</h2><p>${t.desc}</p>`;
+
+  if(t.type==='snow'){
+    html+=`<div class="symbols">${['⭐','❄️','🌙','✨','☁️','🌟','🔹','💎'].map((x,i)=>`<button onclick="snowChoice(${i})">${x}</button>`).join('')}</div>`;
+  }
+
+  if(t.type==='memory'){
+    html+=`
+      <p id="memoryDisplay" class="big">◆ ● ▲ ■</p>
+      <p id="memoryHint">Запомни порядок символов.</p>
+      <div class="center"><button class="primary" onclick="beginMemory()">Я запомнил</button></div>
+      <div id="memoryButtons" class="symbols"></div>
+    `;
+  }
+
+  if(t.type==='cipher'){
+    html+=`
+      <div class="card center">
+        <div class="big">🔎</div>
+        <p>МПЗ</p>
+        <p class="muted">Каждая буква сдвинута на одну позицию вперёд по алфавиту.</p>
+        <div class="buttons">
+          <button onclick="cipherChoice('ЛОЖ')">ЛОЖ</button>
+          <button onclick="cipherChoice('ЛОЗ')">ЛОЗ</button>
+          <button onclick="cipherChoice('ЛОИ')">ЛОИ</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if(t.type==='reaction'){
+    html+=`
+      <div class="center">
+        <p id="reactionText">Нажми «Подготовиться» и дождись зелёной кнопки.</p>
+        <button id="reactionButton" class="primary" onclick="reactionClick()">Подготовиться</button>
+      </div>
+    `;
+  }
+
+  if(t.type==='maze'){
+    html+=`
+      <p id="mazeText">Развилка 1: перед тобой три тоннеля. Какой выберешь?</p>
+      <div class="buttons">
+        <button onclick="mazeChoice(0)">Левый тоннель</button>
+        <button onclick="mazeChoice(1)">Средний тоннель</button>
+        <button onclick="mazeChoice(2)">Правый тоннель</button>
+      </div>
+    `;
+  }
+
+  $('taskContent').innerHTML=html;
+}
+
+function finishTask(){
+  task++;
+  if(task>=5){
+    updateTaskProgress();
+    show('quiz');
+    startQuiz();
+  }else{
+    renderTask();
+  }
+}
+
+function snowChoice(i){
+  if(i===1){
+    finishTask();
+  }else{
+    alert('Это не снежинка. Ищи дальше!');
+  }
+}
+
+/* ИСПРАВЛЕННАЯ ЗАГАДКА НА ПАМЯТЬ */
+
+const memorySequence=[0,1,2,3];
+let memoryInput=[];
+let memoryReady=false;
+
+function beginMemory(){
+  memoryInput=[];
+  memoryReady=true;
+  $('memoryHint').textContent='Теперь нажимай символы в том же порядке.';
+  $('memoryDisplay').textContent='Повтори: ◆ ● ▲ ■';
+
+  $('memoryButtons').innerHTML=['◆','●','▲','■']
+    .map((x,i)=>`<button onclick="memoryPick(${i})">${x}</button>`)
+    .join('');
+
+  document.querySelector('#taskContent .center button').disabled=true;
+}
+
+function memoryPick(i){
+  if(!memoryReady)return;
+
+  const expected=memorySequence[memoryInput.length];
+
+  if(i!==expected){
+    memoryReady=false;
+    $('memoryDisplay').textContent='Не получилось!';
+    $('memoryHint').textContent='Последовательность была нарушена. Попробуй ещё раз.';
+    $('memoryButtons').innerHTML='<button onclick="resetMemory()">Повторить попытку</button>';
+    return;
+  }
+
+  memoryInput.push(i);
+
+  if(memoryInput.length===memorySequence.length){
+    memoryReady=false;
+    $('memoryDisplay').textContent='Отлично! Всё верно.';
+    $('memoryHint').textContent='Ты справился с испытанием памяти.';
+    $('memoryButtons').innerHTML='';
+    setTimeout(finishTask,700);
+  }
+}
+
+function resetMemory(){
+  $('memoryDisplay').textContent='◆ ● ▲ ■';
+  $('memoryHint').textContent='Запомни порядок символов.';
+  $('memoryButtons').innerHTML='';
+  const b=document.querySelector('#taskContent .center button');
+  if(b)b.disabled=false;
+}
+
+/* ШИФР */
+
+function cipherChoice(value){
+  if(value==='ЛОЖ'){
+    finishTask();
+  }else{
+    alert('Шифр не совпал. Попробуй ещё раз.');
+  }
+}
+
+/* РЕАКЦИЯ */
+
+let reactionState='idle';
+let reactionTimer=null;
+
+function reactionClick(){
+  const b=$('reactionButton');
+  const t=$('reactionText');
+
+  if(reactionState==='idle'){
+    reactionState='waiting';
+    b.disabled=true;
+    b.textContent='Жди...';
+    t.textContent='Не нажимай, пока кнопка не изменится!';
+
+    reactionTimer=setTimeout(()=>{
+      reactionState='ready';
+      b.disabled=false;
+      b.style.background='#16894d';
+      b.textContent='ЖМИ СЕЙЧАС!';
+      t.textContent='Теперь нажимай!';
+    },1800+Math.random()*2500);
+
+  }else if(reactionState==='ready'){
+    reactionState='done';
+    clearTimeout(reactionTimer);
+    finishTask();
+  }
+}
+
+/* ЛАБИРИНТ */
+
+let mazeStep=0;
+const mazeCorrect=[2,0,1];
+
+function mazeChoice(i){
+  if(i===mazeCorrect[mazeStep]){
+    mazeStep++;
+
+    if(mazeStep===3){
+      mazeStep=0;
+      finishTask();
+    }else{
+      $('mazeText').textContent=`Верный путь! Развилка ${mazeStep+1}: выбери следующий тоннель.`;
+    }
+  }else{
+    mazeStep=0;
+    $('mazeText').textContent='Тупик! Ты вернулся к началу. Развилка 1: попробуй другой путь.';
+  }
+}
+
+/* ВИКТОРИНА */
+
+const questions=[
+ {q:'Какое число является простым?',a:['91','97','99'],c:1},
+ {q:'Какой газ составляет наибольшую часть атмосферы Земли?',a:['Кислород','Углекислый газ','Азот'],c:2},
+ {q:'Сколько градусов составляет сумма углов треугольника в евклидовой геометрии?',a:['180°','270°','360°'],c:0},
+ {q:'Какой из этих океанов самый глубокий?',a:['Атлантический','Тихий','Индийский'],c:1},
+ {q:'Как называется процесс превращения водяного пара в жидкость?',a:['Испарение','Конденсация','Сублимация'],c:1},
+ {q:'Какое из этих чисел делится на 9?',a:['728','846','953'],c:1},
+ {q:'Какой учёный сформулировал три закона движения?',a:['Исаак Ньютон','Галилео Галилей','Никола Тесла'],c:0},
+ {q:'Как называется самая большая часть мозга человека?',a:['Мозжечок','Продолговатый мозг','Большие полушария'],c:2},
+ {q:'Какое из этих государств не граничит с Германией?',a:['Бельгия','Испания','Польша'],c:1},
+ {q:'Чему равен квадрат числа 13?',a:['156','169','196'],c:1}
+];
+
+let quizIndex=0;
+let errors=0;
+let correctAnswers=0;
+let quizLocked=false;
+
+function startQuiz(){
+  quizIndex=0;
+  errors=0;
+  correctAnswers=0;
+  quizLocked=false;
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const q=questions[quizIndex];
+
+  $('quizCount').textContent=`Вопрос ${quizIndex+1} из 10`;
+  $('quizErrors').textContent=`Ошибок: ${errors}`;
+  $('quizProgress').style.width=`${quizIndex/10*100}%`;
+  $('questionText').textContent=q.q;
+  $('quizFeedback').textContent='';
+  $('nextQuestion').style.display='none';
+
+  quizLocked=false;
+
+  $('quizOptions').innerHTML=q.a.map((a,i)=>
+    `<button onclick="answerQuiz(${i})">${a}</button>`
+  ).join('');
+}
+
+function answerQuiz(choice){
+  if(quizLocked)return;
+
+  quizLocked=true;
+
+  const q=questions[quizIndex];
+  const buttons=[...$('quizOptions').querySelectorAll('button')];
+
+  buttons.forEach(b=>b.disabled=true);
+
+  if(choice===q.c){
+    correctAnswers++;
+    $('quizFeedback').textContent='Верно! Отличная работа.';
+  }else{
+    errors++;
+    $('quizErrors').textContent=`Ошибок: ${errors}`;
+    $('quizFeedback').textContent='Неверный ответ. Выбор зафиксирован. −15 ₽';
+  }
+
+  $('nextQuestion').style.display='block';
+  $('nextQuestion').textContent=quizIndex===9?'Завершить викторину':'Следующий вопрос →';
+}
+
+function nextQuiz(){
+  if(!quizLocked)return;
+
+  quizIndex++;
+
+  if(quizIndex>=10){
+    $('taskLabel').textContent='Все испытания пройдены';
+    $('taskPercent').textContent='100%';
+    $('taskProgress').style.width='100%';
+    show('win');
+  }else{
+    renderQuiz();
+  }
+}
+
+/* ФИНАЛЬНЫЙ ПОДАРОК */
+
+function showReward(){
+  const deduction=errors*15;
+  const money=Math.max(150,300-deduction);
+
+  $('finalMoney').textContent=money+' ₽';
+  $('finalErrors').textContent=errors;
+  $('finalCorrect').textContent=correctAnswers;
+  $('finalDeduction').textContent=deduction+' ₽';
+
+  show('reward');
+}
+
+/* СНЕГ */
+
+const canvas=$('snow');
+const ctx=canvas.getContext('2d');
 let flakes=[];
-function resize(){snow.width=innerWidth;snow.height=innerHeight}
-resize();addEventListener('resize',resize);
-for(let i=0;i<90;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,v:Math.random()*1.5+.4});
-function snowDraw(){
- sc.clearRect(0,0,snow.width,snow.height);
- sc.fillStyle='#ffffffaa';
- flakes.forEach(f=>{
-  sc.beginPath();sc.arc(f.x,f.y,f.r,0,Math.PI*2);sc.fill();
-  f.y+=f.v;f.x+=Math.sin(f.y/35)*.5;
-  if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth}
- });
- requestAnimationFrame(snowDraw);
+
+function resize(){
+  canvas.width=innerWidth*devicePixelRatio;
+  canvas.height=innerHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
+  flakes=Array.from({length:65},()=>({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*2+1,
+    s:Math.random()*1.1+.3
+  }));
 }
-snowDraw();
+
+function drawSnow(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  ctx.fillStyle='rgba(220,215,255,.65)';
+
+  flakes.forEach(f=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fill();
+
+    f.y+=f.s;
+    f.x+=Math.sin(f.y/35)*.25;
+
+    if(f.y>innerHeight){
+      f.y=-5;
+      f.x=Math.random()*innerWidth;
+    }
+  });
+
+  requestAnimationFrame(drawSnow);
+}
+
+addEventListener('resize',resize);
+resize();
+drawSnow();
 </script>
 </body>
 </html>
